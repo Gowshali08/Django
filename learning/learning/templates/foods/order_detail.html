@@ -1,0 +1,42 @@
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header">
+            <h4>Order Summary</h4>
+        </div>
+
+        <div class="card-body">
+            <p><strong>Order ID:</strong> {{ order.id }}</p>
+            <p><strong>Status:</strong> {{ order.status }}</p>
+
+            <hr>
+
+            <h5>Food Items</h5>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Food</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order.items.all %}
+                    <tr>
+                        <td>{{ item.food.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>₹{{ item.price }}</td>
+                        <td>₹{{ item.quantity|floatformat:0|add:item.price }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <hr>
+
+            <h5 class="text-end">
+                Total Price: <span class="text-success">₹{{ order.total_price }}</span>
+            </h5>
+        </div>
+    </div>
+</div>

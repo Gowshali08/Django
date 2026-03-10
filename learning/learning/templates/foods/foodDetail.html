@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .food-image-card,
+    .food-details-card {
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .food-image {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+        border-radius: 16px;
+    }
+
+    .price-text {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #28a745;
+    }
+
+    .rating-pill {
+        background: #ffc107;
+        color: #000;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+    }
+
+    .action-buttons .btn {
+        min-width: 160px;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+
+        <!-- LEFT: IMAGE CARD -->
+        <div class="col-md-5 mb-4">
+            <div class="card food-image-card p-3">
+                {% if fooditems.foodpic %}
+                    <img src="{{ fooditems.foodpic.url }}"
+                         alt="{{ fooditems.name }}"
+                         class="food-image">
+                {% else %}
+                    <img src="{% static 'css/images/default.png' %}"
+                         alt="Food image"
+                         class="food-image">
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- RIGHT: DETAILS CARD -->
+        <div class="col-md-7 mb-4">
+            <div class="card food-details-card p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="mb-0">{{ fooditems.name }}</h2>
+                    <span class="rating-pill">
+                        ⭐ {{ fooditems.rating }}
+                    </span>
+                </div>
+
+                <p class="price-text mb-4">
+                    ₹ {{ fooditems.price }}
+                </p>
+
+                <hr>
+
+                <p class="text-muted">
+                    Deliciously prepared and served fresh. Perfect choice for your cravings.
+                </p>
+
+                <!-- ACTION BUTTONS -->
+                <div class="action-buttons d-flex flex-wrap gap-3 mt-4">
+                    <a href="{% url 'add_cart' %}?food_id={{ fooditems.id }}"
+                       class="btn btn-success btn-lg">
+                        🛒 Add to Cart
+                    </a>
+
+                    <a href="{% if food.food_type %}{% url 'customize' food.food_type %}{% else %}{% url 'customize_default' %}{% endif %}" class="btn btn-warning btn-sm">
+    Customize
+</a>
+
+
+                    <a href="{% url 'Allfoods' %}"
+                       class="btn btn-outline-secondary btn-lg">
+                        ← Back
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

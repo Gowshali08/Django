@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <title>Document</title>
+</head>
+<body>
+    <h1 class="text-center my-4">Country details</h1>
+    <div class="container">
+        <div class="jumbotron">
+            
+            <div class="row">
+                {% for data in details %}
+                <div class="col-md-4 md-3">
+                    <div class="card card-body text-center">
+                        <h1>{{data.name}}</h1>
+                        <img src="{{data.flags.png}}" alt="">
+                        <h4>capital :{{data.callingCodes}}</h4>
+                        {% for i in data.callingCodes %}
+                        <h4>callingCodes:{{i}}</h4>
+                        {% endfor %}
+                        <h4>Currencies:{{data.currencies.0.symbol}}</h4>
+                        <h4>Population:{{data.population}}</h4>
+
+                        {%if data.borders.0%}
+                        <h4>Border :{{data.borders.0}}</h4>
+                        {% else %}
+                        <h4>Border : None</h4>
+                        {% endif %}
+
+                    </div>
+                </div>
+
+            </div> 
+            {% endfor %}  
+        </div>
+    </div>
+</body>
+</html>

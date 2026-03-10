@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="d-flex justify-content-end me-5">
+    <a href="{% url 'Allfoods' %}" class="btn btn-primary" style="width:60px; height:30px;">Back </a>
+</div>
+    <h2>{{ category }}</h2>
+
+    
+<div class="row">
+    {% for food in foods %}
+        <div class="col-md-2">
+            <div class="card mb-3">
+                {% if food.foodpic %}
+                    <img src="{{ food.foodpic.url }}" style="width: 100%; height:150px; float:right;"   class="card-img-top">
+                {% endif %}
+                <div class="card-body">
+                    <h5>{{ food.name }}</h5>
+                    <p>₹{{ food.price }}</p>
+                    <p>⭐ {{ food.rating }}</p>
+                    <div class="text-center mt-2">
+                    <a href="{% url 'add_cart' %}?food_id={{ food.id }}"
+                       class="btn btn-success btn-sm">
+                        🛒 Add to Cart </a>
+                    <a href="{% url 'customize' food.id %}" class="btn btn-warning btn-sm">Customize</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    
+</div>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>User Data</h1>
+    
+    <table border ="2px" cellpadding="5px">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>UserName</th>
+        <th>Email</th>
+        <th>street</th>
+        <th>city</th>
+        <th>Zipcode</th>
+        <th>phone</th>
+        </tr>
+
+   
+        {% for data in details %}
+        <tr>
+            <td>{{data.id}}</td>
+            <td>{{data.name}}</td>
+            <td>{{data.username}}</td>
+            <td>{{data.email}}</td>
+            <td>{{data.address.street}}</td>
+            <td>{{data.address.city}}</td>
+            <td>{{data.address.zipcode}}</td>
+            <td>{{data.phone}}</td>
+
+</tr>
+    {% endfor %}
+
+</table>
+</body>
+</html>

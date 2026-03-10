@@ -1,0 +1,40 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Add Food Item</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Food Name</label>
+            {{ form.name }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Price</label>
+            {{ form.price }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Rating</label>
+            {{ form.rating }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            {{ form.Categories }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Food Image</label>
+            {{ form.foodpic }}
+        </div>
+        <input type="submit" class="btn btn-success" value="Add Food">
+    </form>
+    
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'Base.html' %}
+
+{% block content %}
+
+
+
+    <h1>
+        yes, i have uploaded the images..!
+    </h1>
+    {% for data in userdata %}
+    <h5>{{data.name}}</h5>
+    <h6>{{data.address}}</h6>
+    <h6>{{data.comments}}</h6>
+    {%if data.photo%}
+        <img src="{{data.photo.url}}" height="500px" width="500px" alt="">
+    {% else %} 
+        <p> no image given</p>
+
+        {% endif %}  
+        
+    {%endfor%}
+    
+{%endblock%}
